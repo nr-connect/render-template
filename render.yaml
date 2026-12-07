@@ -1,0 +1,18 @@
+services:
+  - type: web
+    name: nr-connect-test
+    runtime: docker
+    plan: free
+    autoDeploy: false
+    healthCheckPath: /healthz
+    envVars:
+      - key: PORT
+        value: "1880"
+      - key: NR_CONNECT_TOKEN
+        sync: false
+      - key: NR_CONNECT_REQUIRE_SECURE_ACCESS
+        value: "true"
+      - key: NR_CONNECT_HEALTH_PATH
+        value: "/healthz"
+      - key: NR_CONNECT_STARTER_FLOW
+        value: "true"
